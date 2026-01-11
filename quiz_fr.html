@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>French Quiz</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    background: #020617;
+    font-family: Arial, sans-serif;
+    color: #e2e8f0;
+
+    background-image:
+      linear-gradient(rgba(0,255,255,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,255,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  h1 {
+    text-align: center;
+    padding: 20px;
+    color: cyan;
+    text-shadow: 0 0 10px cyan;
+  }
+
+  .panel {
+    width: 90%;
+    max-width: 600px;
+    margin: 20px auto;
+    padding: 15px;
+    border: 1px solid cyan;
+    background: rgba(0,255,255,0.05);
+    border-radius: 10px;
+    box-shadow: 0 0 20px cyan;
+  }
+
+  .option {
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #38bdf8;
+    background: rgba(56,189,248,0.08);
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 0 10px #38bdf8;
+  }
+
+  .option:hover {
+    background: rgba(56,189,248,0.2);
+  }
+
+  #nextBtn {
+    display: none;
+    margin: 20px auto;
+    padding: 10px 20px;
+    background: cyan;
+    border: none;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    box-shadow: 0 0 10px cyan;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>French Quiz</h1>
+
+<div id="quiz"></div>
+<button id="nextBtn">Next</button>
+
+<script>
+const questions = [
+  { q: "What does 'Bonjour' mean?", options: ["Good morning / Hello", "Goodbye", "Please"], answer: 0 },
+  { q: "What is 'Pomme'?", options: ["Pear", "Apple", "Banana"], answer: 1 },
+  { q: "How do you say 'Thank you'?", options: ["Merci", "Salut", "Pardon"], answer: 0 },
+  { q: "What does 'Maison' mean?", options: ["Car", "House", "Street"], answer: 1 },
+  { q: "What is 'Eau'?", options: ["Milk", "Water", "Bread"], answer: 1 }
+];
+
+let current = 0;
+let score = 0;
+
+const quizDiv = document.getElementById("quiz");
+const nextBtn = document.getElementById("nextBtn");
+
+function loadQuestion() {
+  const q = questions[current];
+  quizDiv.innerHTML = `
+    <div class="panel">
+      <h2>${q.q}</h2>
+      ${q.options.map((opt, i) => `<div class="option" data-i="${i}">${opt}</div>`).join("")}
+    </div>
+  `;
+
+  document.querySelectorAll(".option").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (parseInt(btn.dataset.i) === q.answer) score += 10;
+      nextBtn.style.display = "block";
+    });
+  });
+}
+
+nextBtn.addEventListener("click", () => {
+  current++;
+  nextBtn.style.display = "none";
+
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    finishQuiz();
+  }
+});
+
+function finishQuiz() {
+  localStorage.setItem("quizReward", score);
+  window.location.href = "index.html";
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>

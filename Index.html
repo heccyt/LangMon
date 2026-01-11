@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>LangMon Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* ---------------- GLOBAL STYLES ---------------- */
+body {
+  margin: 0;
+  background: #020617;
+  font-family: Arial, sans-serif;
+  color: #e2e8f0;
+
+  background-image:
+    linear-gradient(rgba(0,255,255,0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,255,255,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+header {
+  padding: 20px;
+  text-align: center;
+  background: rgba(0,255,255,0.1);
+  border-bottom: 1px solid cyan;
+  box-shadow: 0 0 20px cyan;
+}
+
+h1 {
+  margin: 0;
+  color: cyan;
+  text-shadow: 0 0 10px cyan;
+}
+
+.panel {
+  width: 90%;
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 15px;
+  border: 1px solid cyan;
+  background: rgba(0,255,255,0.05);
+  border-radius: 10px;
+  box-shadow: 0 0 20px cyan;
+  backdrop-filter: blur(6px);
+}
+
+.lesson button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background: cyan;
+  border: none;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+  box-shadow: 0 0 10px cyan;
+}
+
+.lesson button:disabled {
+  background: gray;
+  box-shadow: none;
+  cursor: default;
+}
+
+/* ---------------- SHOP PANEL ---------------- */
+#shopPanel {
+  position: fixed;
+  top: 0;
+  right: -500px;
+  width: 500px;
+  height: 100%;
+  background: rgba(0,255,255,0.08);
+  border-left: 2px solid cyan;
+  box-shadow: -5px 0 25px cyan;
+  backdrop-filter: blur(8px);
+  transition: right 0.4s ease;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+#shopPanel.open {
+  right: 0;
+}
+
+.shop-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 12px 20px;
+  background: cyan;
+  color: #000;
+  border: none;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  box-shadow: 0 0 10px cyan;
+}
+
+.shop-item {
+  border: 1px solid cyan;
+  padding: 12px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+  background: rgba(0,255,255,0.05);
+  box-shadow: 0 0 10px cyan;
+}
+
+.shop-item button {
+  margin-top: 10px;
+  padding: 8px 15px;
+  background: #22c55e;
+  border: none;
+  color: #000;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 6px;
+  box-shadow: 0 0 10px #22c55e;
+}
+
+.shop-category {
+  margin-top: 25px;
+  color: cyan;
+  text-shadow: 0 0 10px cyan;
+  font-size: 1.3rem;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>LangMon Academy</h1>
+</header>
+
+<button class="shop-btn" onclick="toggleShop()">Shop</button>
+
+<div class="panel">
+  <p><strong>User:</strong> <span id="username"></span></p>
+  <p><strong>Language:</strong> <span id="language"></span></p>
+  <p><strong>Langmon:</strong> <span id="lm">0</span></p>
+  <p><strong>XP:</strong> <span id="xp">0</span></p>
+  <p><strong>XP Boost:</strong> <span id="boost">1x</span></p>
+  <p><strong>Daily Lesson:</strong> <span id="dailyStatus"></span></p>
+</div>
+
+<h2 style="text-align:center; color:cyan;">Lessons</h2>
+
+<div id="lessonContainer"></div>
+
+<!-- ---------------- SHOP PANEL ---------------- -->
+<div id="shopPanel">
+
+  <h2 style="color:cyan; text-shadow:0 0 10px cyan;">Hologram Shop</h2>
+
+  <!-- BOOSTS -->
+  <div class="shop-category">XP Boosts</div>
+
+  <div class="shop-item">
+    <strong>Neural Accelerator</strong><br>
+    +0.2× XP — Cost: 50 LM
+    <button onclick="buyBoost(1.2, 50)">Buy</button>
+  </div>
+
+  <div class="shop-item">
+    <strong>Cortex Amplifier</strong><br>
+    +0.4× XP — Cost: 120 LM
+    <button onclick="buyBoost(1.4, 120)">Buy</button>
+  </div>
+
+  <div class="shop-item">
+    <strong>Quantum Linguist Core</strong><br>
+    +0.8× XP — Cost: 250 LM
+    <button onclick="buyBoost(1.8, 250)">Buy</button>
+  </div>
+
+  <!-- COSMETICS -->
+  <div class="shop-category">Cosmetics</div>
+
+  <div class="shop-item">
+    <strong>Neon Purple Theme</strong><br>
+    Cost: 40 LM
+    <button onclick="buyTheme('purple', 40)">Buy</button>
+  </div>
+
+  <div class="shop-item">
+    <strong>Neon Green Theme</strong><br>
+    Cost: 40 LM
+    <button onclick="buyTheme('green', 40)">Buy</button>
+  </div>
+
+  <div class="shop-item">
+    <strong>Gold Pulse Theme</strong><br>
+    Cost: 75 LM
+    <button onclick="buyTheme('gold', 75)">Buy</button>
+  </div>
+
+  <!-- COURSE UNLOCKS -->
+  <div class="shop-category">Course Unlocks</div>
+
+  <div class="shop-item">
+    <strong>Spanish Pronunciation Pack</strong><br>
+    Cost: 60 LM
+    <button onclick="unlockCourse('es_pronunciation', 60)">Buy</button>
+  </div>
+
+  <div class="shop-item">
+    <strong>Spanish Conversation Pack</strong><br>
+    Cost: 100 LM
+    <button onclick="unlockCourse('es_conversation', 100)">Buy</button>
+  </div>
+
+  <div class="shop-item">
+    <strong>French Pronunciation Pack</strong><br>
+    Cost: 60 LM
+    <button onclick="unlockCourse('fr_pronunciation', 60)">Buy</button>
+  </div>
+
+  <div class="shop-item">
+    <strong>French Conversation Pack</strong><br>
+    Cost: 100 LM
+    <button onclick="unlockCourse('fr_conversation', 100)">Buy</button>
+  </div>
+
+</div>
+
+<script>
+/* ---------------- LOAD USER ---------------- */
+const user = localStorage.getItem("currentUser");
+const lang = localStorage.getItem("currentLanguage");
+
+if (!user) window.location.href = "login.html";
+
+document.getElementById("username").textContent = user;
+document.getElementById("language").textContent = lang;
+
+let profile = JSON.parse(localStorage.getItem("profile_" + user));
+
+/* ---------------- DAILY LIMIT ---------------- */
+function today() {
+  return new Date().toISOString().split("T")[0];
+}
+
+const alreadyDone = profile.lastLessonDate === today();
+document.getElementById("dailyStatus").textContent = alreadyDone ? "Completed" : "Available";
+
+/* ---------------- LESSONS ---------------- */
+const spanishLessons = [
+  { title: "Basic Spanish Words", xp: 20, lm: 10 },
+  { title: "Spanish Greetings", xp: 30, lm: 15 }
+];
+
+const frenchLessons = [
+  { title: "Basic French Words", xp: 20, lm: 10 },
+  { title: "French Greetings", xp: 25, lm: 12 },
+  { title: "Numbers 1–20", xp: 30, lm: 15 },
+  { title: "Common Verbs", xp: 35, lm: 18 },
+  { title: "Everyday Phrases", xp: 40, lm: 20 },
+  { title: "Simple Sentences", xp: 50, lm: 25 }
+];
+
+function loadLessons() {
+  const container = document.getElementById("lessonContainer");
+  container.innerHTML = "";
+
+  const lessons = lang === "spanish" ? spanishLessons : frenchLessons;
+
+  lessons.forEach((lesson, index) => {
+    const div = document.createElement("div");
+    div.className = "panel lesson";
+    div.innerHTML = `
+      <h3>${lesson.title}</h3>
+      <button ${alreadyDone ? "disabled" : ""} onclick="startLesson(${index})">Complete</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+loadLessons();
+
+/* ---------------- START LESSON ---------------- */
+function startLesson(i) {
+  const lessons = lang === "spanish" ? spanishLessons : frenchLessons;
+  const lesson = lessons[i];
+
+  localStorage.setItem("lessonXp", lesson.xp);
+  localStorage.setItem("lessonLangmon", lesson.lm);
+
+  if (lang === "spanish") {
+    window.location.href = "quiz_es.html";
+  } else {
+    window.location.href = "quiz_fr.html";
+  }
+}
+
+/* ---------------- APPLY QUIZ REWARD ---------------- */
+const reward = localStorage.getItem("quizReward");
+if (reward) {
+  const xpGain = parseInt(localStorage.getItem("lessonXp")) * profile.xpBoost;
+  profile.xp += Math.floor(xpGain);
+  profile.langmon += parseInt(reward);
+  profile.lastLessonDate = today();
+
+  localStorage.setItem("profile_" + user, JSON.stringify(profile));
+  localStorage.removeItem("quizReward");
+}
+
+/* ---------------- SHOP FUNCTIONS ---------------- */
+function toggleShop() {
+  document.getElementById("shopPanel").classList.toggle("open");
+}
+
+function buyBoost(multiplier, cost) {
+  if (profile.langmon < cost) return alert("Not enough Langmon");
+
+  profile.langmon -= cost;
+  profile.xpBoost = multiplier;
+
+  saveProfile();
+  updateUI();
+}
+
+function buyTheme(color, cost) {
+  if (profile.langmon < cost) return alert("Not enough Langmon");
+
+  profile.langmon -= cost;
+  profile.theme = color;
+
+  saveProfile();
+  updateUI();
+}
+
+function unlockCourse(course, cost) {
+  if (profile.langmon < cost) return alert("Not enough Langmon");
+
+  if (!profile.unlockedCourses.includes(course)) {
+    profile.unlockedCourses.push(course);
+  }
+
+  profile.langmon -= cost;
+
+  saveProfile();
+  updateUI();
+}
+
+/* ---------------- SAVE + UPDATE UI ---------------- */
+function saveProfile() {
+  localStorage.setItem("profile_" + user, JSON.stringify(profile));
+}
+
+function updateUI() {
+  document.getElementById("lm").textContent = profile.langmon;
+  document.getElementById("xp").textContent = profile.xp;
+  document.getElementById("boost").textContent = profile.xpBoost + "x";
+}
+
+updateUI();
+</script>
+
+</body>
+</html>

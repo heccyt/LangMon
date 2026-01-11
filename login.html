@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    background: #020617;
+    font-family: Arial, sans-serif;
+    color: cyan;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image:
+      linear-gradient(rgba(0,255,255,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,255,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .panel {
+    width: 330px;
+    padding: 25px;
+    border-radius: 12px;
+    background: rgba(0,255,255,0.05);
+    border: 1px solid cyan;
+    box-shadow: 0 0 25px cyan;
+    backdrop-filter: blur(6px);
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px cyan;
+  }
+
+  input, select {
+    width: 90%;
+    padding: 10px;
+    border: 1px solid cyan;
+    background: rgba(0,255,255,0.1);
+    color: cyan;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    outline: none;
+    box-shadow: 0 0 10px cyan;
+  }
+
+  button {
+    padding: 10px 20px;
+    background: cyan;
+    border: none;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    box-shadow: 0 0 10px cyan;
+  }
+
+  a {
+    color: cyan;
+    display: block;
+    margin-top: 15px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+  <h1>Login</h1>
+
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+
+  <select id="language">
+    <option value="spanish">Spanish</option>
+    <option value="french">French</option>
+  </select>
+
+  <button onclick="login()">Login</button>
+
+  <a href="create.html">Create an account</a>
+</div>
+
+<script>
+function login() {
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value.trim();
+  const lang = document.getElementById("language").value;
+
+  const profile = JSON.parse(localStorage.getItem("profile_" + user));
+
+  if (!profile) return alert("Account not found");
+  if (profile.password !== pass) return alert("Incorrect password");
+
+  localStorage.setItem("currentUser", user);
+  localStorage.setItem("currentLanguage", lang);
+
+  window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>

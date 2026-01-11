@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Create Account</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+  body {
+    margin: 0;
+    background: #020617;
+    font-family: Arial, sans-serif;
+    color: cyan;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background-image:
+      linear-gradient(rgba(0,255,255,0.08) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,255,255,0.08) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .panel {
+    width: 330px;
+    padding: 25px;
+    border-radius: 12px;
+    background: rgba(0,255,255,0.05);
+    border: 1px solid cyan;
+    box-shadow: 0 0 25px cyan;
+    backdrop-filter: blur(6px);
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 20px;
+    text-shadow: 0 0 10px cyan;
+  }
+
+  input {
+    width: 90%;
+    padding: 10px;
+    border: 1px solid cyan;
+    background: rgba(0,255,255,0.1);
+    color: cyan;
+    border-radius: 6px;
+    margin-bottom: 15px;
+    outline: none;
+    box-shadow: 0 0 10px cyan;
+  }
+
+  button {
+    padding: 10px 20px;
+    background: cyan;
+    border: none;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    box-shadow: 0 0 10px cyan;
+  }
+
+  a {
+    color: cyan;
+    display: block;
+    margin-top: 15px;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="panel">
+  <h1>Create Account</h1>
+
+  <input id="username" placeholder="Username">
+  <input id="password" type="password" placeholder="Password">
+
+  <button onclick="createAccount()">Create</button>
+
+  <a href="login.html">Already have an account? Log in</a>
+</div>
+
+<script>
+function createAccount() {
+  const user = document.getElementById("username").value.trim();
+  const pass = document.getElementById("password").value.trim();
+
+  if (!user || !pass) return alert("Fill in all fields");
+
+  if (localStorage.getItem("profile_" + user)) {
+    return alert("Username already exists");
+  }
+
+  const profile = {
+    password: pass,
+    langmon: 0,
+    xp: 0,
+    xpBoost: 1,
+    theme: "cyan",
+    unlockedCourses: [],
+    lastLessonDate: ""
+  };
+
+  localStorage.setItem("profile_" + user, JSON.stringify(profile));
+  alert("Account created successfully");
+
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
